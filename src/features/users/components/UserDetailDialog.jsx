@@ -168,12 +168,26 @@ export function UserDetailDialog({ userId, onClose }) {
                           <Phone className="h-3 w-3" /> Contactos
                         </span>
                         <ul className="list-disc pl-4 text-xs text-muted-foreground">
-                          {userDetail.company.contacts.map((contact) => (
-                            <li key={contact.id}>
-                              {contact.full_name} <br/>
-                              <span className="text-[10px]">{contact.phone_number} | {contact.email}</span>
-                            </li>
-                          ))}
+                          {userDetail.company.contacts.map((contact) => {
+                            const name = contact.contact_person || contact.full_name || 'Contacto';
+                            const phone = [contact.area_code, contact.phone_number].filter(Boolean).join(' ')
+                              || contact.whatsapp
+                              || contact.phone_number
+                              || 'Sin teléfono';
+                            const email = contact.corporate_email || contact.email || 'Sin correo';
+                            return (
+                              <li key={contact.id}>
+                                <span className="font-medium text-foreground">{name}</span>
+                                {contact.is_primary && (
+                                  <Badge variant="secondary" className="ml-2 text-[10px] px-1 py-0 h-4">
+                                    Primario
+                                  </Badge>
+                                )}
+                                <br />
+                                <span className="text-[10px]">{phone} | {email}</span>
+                              </li>
+                            );
+                          })}
                         </ul>
                       </div>
                     )}
