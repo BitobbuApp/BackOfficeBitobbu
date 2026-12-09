@@ -7,13 +7,13 @@ export const rfqItemSchema = z.object({
   company: z.object({
     id: z.string(),
     trade_name: z.string().nullable().optional(),
-  }).optional(),
+  }).nullable().optional(),
   quantity: z.number(),
-  unit: z.string(),
+  unit: z.string().nullable().optional(),
   status: z.string(),
-  created_at: z.string(),
-  expiration_date: z.string().optional(),
-  response_count: z.number().optional(),
+  created_at: z.string().nullable().optional(),
+  expiration_date: z.string().nullable().optional(),
+  response_count: z.number().nullable().optional(),
   category: z.string().nullable().optional(),
 });
 

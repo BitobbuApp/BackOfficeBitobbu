@@ -24,7 +24,10 @@ const RFQ_STATUS_OPTIONS = [
 ];
 
 function formatDate(value) {
-  return new Date(value).toLocaleDateString('es-VE');
+  if (!value) return '-';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '-';
+  return date.toLocaleDateString('es-VE');
 }
 
 export default function RfqsPage() {
