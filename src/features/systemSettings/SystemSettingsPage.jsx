@@ -16,6 +16,7 @@ import {
 const GROUP_LABELS = {
   email: 'Correo (Mailgun)',
   telegram: 'Alertas (Telegram)',
+  telegram_ops: 'Bot Operativo (Telegram)',
   storage: 'Almacenamiento (S3/R2)',
   app: 'Aplicacion',
   limits: 'Limites',
@@ -25,7 +26,7 @@ const GROUP_LABELS = {
   marketing: 'Marketing y Analítica (Meta CAPI)',
 };
 
-const TESTABLE_GROUPS = ['email', 'telegram', 'marketing'];
+const TESTABLE_GROUPS = ['email', 'telegram', 'telegram_ops', 'marketing'];
 
 function toDisplay(setting) {
   if (setting.value === null || setting.value === undefined) return '';
